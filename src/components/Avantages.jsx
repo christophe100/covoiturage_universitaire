@@ -1,3 +1,4 @@
+import { Bike, HandCoins, ShieldCheck } from "lucide-react";
 import icon1 from "../assets/icons/icon1.png";
 import icon2 from "../assets/icons/icon2.png";
 import icon3 from "../assets/icons/icon3.png";
@@ -5,30 +6,50 @@ import CardAdvantages from "./CardAdvantages";
 
 const Avantages = () => {
   return (
-    <div className="w-full py-20  text-center">
-        <h2 className=" text-4xl font-bold mb-20">Pourquoi choisir SameWay ?</h2>
-      <div className=" flex items-center justify-center gap-7.5 flex-col md:flex-row ">
-        <CardAdvantages
-          icon={icon1}
-          title={"Économiser de l’argent au quotidien"}
-          description={
-            "En partageant les trajets entre étudiants, chacun dépense moins pour se déplacer, que ce soit pour aller en cours, à l’université ou rentrer chez soi."
-          }
-        />
-        <CardAdvantages
-          icon={icon2}
-          title={"Voyager entre étudiants, en toute confiance"}
-          description={
-            "L’application met en relation uniquement des étudiants, avec des profils vérifiés et des avis, pour se déplacer sereinement et faire de nouvelles rencontres."
-          }
-        />
-        <CardAdvantages
-          icon={icon3}
-          title={"Se déplacer plus facilement et plus vite"}
-          description={
-            "Fini les longues attentes ou les transports compliqués : en quelques clics, tu trouves un trajet adapté à ton emploi du temps."
-          }
-        />
+    <div className="w-full py-20 text-center relative">
+      <h2 className=" text-4xl font-bold mb-29">Pourquoi choisir SameWay ?</h2>
+
+      <div className="w-full flex justify-center items-center ">
+        <div className="hidden md:block relative w-full max-w-4xl h-64">
+          <CardAdvantages
+            icon={<HandCoins  className=" h-20 w-20"/>}
+            title={"Économiser de l’argent au quotidien"}
+            className={
+              "absolute left-1 top-8 transform -rotate-15 shadow-[0_25px_40px_rgba(0,0,0,0.45)]"
+            }
+          />
+
+          <CardAdvantages
+            icon={<Bike   className=" h-20 w-20"/>}
+            title={"Se déplacer plus facilement et plus vite"}
+            className={
+              "absolute left-1/2 top-0 transform -translate-x-1/2 rotate-0  shadow-[0_30px_60px_rgba(0,0,0,0.5)]"
+            }
+          />
+
+          <CardAdvantages
+            icon={<ShieldCheck className=" h-20 w-20"/>}
+            title={"Voyager entre étudiants, en toute confiance"}
+            className={
+              "absolute right-1 top-8 transform rotate-15 shadow-[0_25px_40px_rgba(0,0,0,0.45)]"
+            }
+          />
+        </div>
+
+        <div className="md:hidden flex flex-col gap-6 items-center w-full px-6">
+          <CardAdvantages
+            icon={icon1}
+            title={"Économiser de l’argent au quotidien"}
+          />
+          <CardAdvantages
+            icon={icon2}
+            title={"Se déplacer plus facilement et plus vite"}
+          />
+          <CardAdvantages
+            icon={icon3}
+            title={"Voyager entre étudiants, en toute confiance"}
+          />
+        </div>
       </div>
     </div>
   );

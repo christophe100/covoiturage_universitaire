@@ -1,13 +1,13 @@
+const CardAdvantages = ({ icon, title, className = "" }) => {
+  return (
+    <div
+      className={`card bg-[#0000003b] backdrop-blur-sm rounded-2xl shadow-2xl shadow-black p-6 md:w-64 w-80 flex flex-col items-center gap-4 text-white ${className}`}
+    >
+      <div className=" bg-white/10 p-4 rounded-full ">{icon}</div>
 
-
-const CardAdvantages = ({ icon, title, description }) => {
-  return <div className=" card bg-[#212121] text-white rounded-lg shadow-lg shadow-black p-5 md:w-70 w-1/3 flex flex-col items-center gap-6">
-    <img src={icon} alt={title} className=" h-25" />
-    <div className=" flex flex-col items-center justify-center gap-2">
-        <h3 className=" text-left text-lg font-bold gap-2">{title}</h3>
-        <p className=" text-left text-sm">{description}</p>
+      <h3 className=" text-center text-lg font-semibold">{title}</h3>
     </div>
-  </div>;
+  );
 };
 
 export default CardAdvantages;

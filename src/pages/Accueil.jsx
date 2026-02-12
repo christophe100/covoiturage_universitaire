@@ -4,11 +4,10 @@ import Section2 from "../components/section2";
 
 const Accueil = () => {
   return (
-    <>
+    <div className=" flex flex-col items-center justify-center gap-5">
       <Header />
-      <Avantages />
-      <Section2/>
-    </>
+      <Section2 />
+    </div>
   );
 };
 

@@ -1,6 +1,6 @@
-import { Search, CirclePlus, CircleUserRound, List } from "lucide-react";
-import logo from "../assets/Logo.png";
-import { Link } from "react-router";
+import { Search, CirclePlus, CircleUserRound, List, Menu } from "lucide-react";
+import logo from "../assets/images/Logo.png";
+import { Link, NavLink } from "react-router";
 
 const Navbar = () => {
   return (
@@ -9,24 +9,27 @@ const Navbar = () => {
         <img src={logo} alt="Logo" className=" h-10" />
         <h3 className="text-xl font-bold ">SameWay</h3>
       </Link>
-      <ul className=" flex items-center gap-2.5">
-        <Link className=" btn btn-ghost rounded-lg hover:border-none" to={"/rechercher"}>
+      <ul className={"hidden  md:flex items-center gap-2.5"}>
+        <NavLink className={({isActive})=>`${isActive && `bg-base-300`} btn btn-ghost rounded-lg hover:border-none`} to={"/rechercher"}>
           {" "}
           <Search /> <span>Rechercher</span>
-        </Link>
-        <Link className=" btn btn-ghost rounded-lg hover:border-none" to={"/ajouter"}>
+        </NavLink>
+        <NavLink className={({isActive})=>`${isActive && `bg-base-300`} btn btn-ghost rounded-lg hover:border-none`} to={"/ajouter"}>
           {" "}
           <CirclePlus /> <span>Ajouter</span>
-        </Link>
-        <Link className=" btn btn-ghost rounded-lg hover:border-none" to={"/mestrajets"}>
+        </NavLink>
+        <NavLink className={({isActive})=>`${isActive && `bg-base-300`} btn btn-ghost rounded-lg hover:border-none`} to={"/mestrajets"}>
           {" "}
           <List /> <span>Mes trajets</span>
-        </Link>
-        <Link className=" btn btn-ghost rounded-lg hover:border-none" to={"/profil"}>
+        </NavLink>
+        <NavLink className={({isActive})=>`${isActive && `bg-base-300`} btn btn-ghost rounded-lg hover:border-none`} to={"/profil"}>
           {" "}
           <CircleUserRound /> <span>Profil</span>
-        </Link>
+        </NavLink>
       </ul>
+      <div className="md:hidden">
+        <Menu/>
+      </div>
     </nav>
   );
 };
